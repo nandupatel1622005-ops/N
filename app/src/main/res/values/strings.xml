@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Nandu</string>
+    <string name="auth_headline">Transparent care for your family</string>
+    <string name="auth_subtitle">Manage screen time limits, safe check-ins, app usage insights, and PDF wellbeing reports — with your child always informed.</string>
+    <string name="auth_sign_in_google">Sign in with Google</string>
+    <string name="auth_privacy_badge">Consent-based monitoring only • No hidden spyware</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_apps">Apps</string>
+    <string name="tab_web_filter">Web</string>
+    <string name="tab_safety">Safety</string>
+    <string name="tab_reports">Reports</string>
+    <string name="transparency_banner_text">Monitoring Active • Visible to both parent and child</string>
+    <string name="study_mode_title">Study Focus Mode</string>
+    <string name="bedtime_title">Bedtime Schedule</string>
+    <string name="sync_status_now">Sync Device</string>
+    <string name="check_in_now">Check In</string>
+    <string name="export_pdf">Export PDF</string>
+    <string name="share_file">Add File</string>
+    <string name="usage_access_banner_title">Enable App Usage Access</string>
+    <string name="usage_access_banner_body">Grant Usage Access in Android Settings to read real screen time per installed app.</string>
+    <string name="grant_access">Open Settings</string>
+    <string name="open_in_maps">Open Maps</string>
+    <string name="add_safe_zone">Add Zone</string>
+    <string name="add_contact">Add Contact</string>
+    <string name="sign_out">Sign Out</string>
+    <string name="cd_child_avatar">Monitored child profile avatar</string>
+    <string name="cd_hero_illustration">Family wellbeing protective shield illustration</string>
+    <string name="cd_map_backdrop">Neighborhood safe zone map backdrop</string>
+    <string name="cd_settings">Open family settings and privacy details</string>
+</resources>

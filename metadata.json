@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Nandu",
+  "description": "Consent-based parental control and family digital wellbeing app with device status, screen time rules, safe location check-ins, app usage insights, and PDF reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

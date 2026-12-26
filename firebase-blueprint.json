@@ -1,0 +1,186 @@
+{
+  "entities": {
+    "FamilyProfile": {
+      "title": "FamilyProfile",
+      "description": "Parent account configuration and active monitored device status snapshot",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the family owner" },
+        "childName": { "type": "string", "description": "Display name of the child profile" },
+        "deviceName": { "type": "string", "description": "Friendly name of the monitored device" },
+        "dailyLimitMinutes": { "type": "integer", "description": "Daily screen time limit in minutes (30-720)" },
+        "bedtimeEnabled": { "type": "boolean", "description": "Whether scheduled bedtime pause is active" },
+        "bedtimeStart": { "type": "string", "description": "Bedtime start in HH:mm format" },
+        "bedtimeEnd": { "type": "string", "description": "Bedtime end in HH:mm format" },
+        "studyModeActive": { "type": "boolean", "description": "Whether study focus pause mode is currently active" },
+        "batteryPercent": { "type": "integer", "description": "Latest battery percentage (0-100)" },
+        "charging": { "type": "boolean", "description": "Whether the device was charging at last sync" },
+        "networkType": { "type": "string", "description": "Network transport label (Wi-Fi, Cellular, Offline)" },
+        "storageUsedGb": { "type": "number", "description": "Used internal storage in gigabytes" },
+        "storageTotalGb": { "type": "number", "description": "Total internal storage in gigabytes" },
+        "deviceModel": { "type": "string", "description": "Device manufacturer and model name" },
+        "androidVersion": { "type": "string", "description": "Android OS release version" },
+        "pairingCode": { "type": "string", "description": "Family device pairing code" },
+        "lastCheckInLabel": { "type": "string", "description": "Optional readable label for last check-in" },
+        "lastLatitude": { "type": "number", "description": "Optional foreground check-in latitude" },
+        "lastLongitude": { "type": "number", "description": "Optional foreground check-in longitude" },
+        "lastAccuracyMeters": { "type": "number", "description": "Optional location accuracy in meters" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()" }
+      },
+      "required": [
+        "userId", "childName", "deviceName", "dailyLimitMinutes",
+        "bedtimeEnabled", "bedtimeStart", "bedtimeEnd", "studyModeActive",
+        "batteryPercent", "charging", "networkType", "storageUsedGb",
+        "storageTotalGb", "deviceModel", "androidVersion", "pairingCode",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "AppRule": {
+      "title": "AppRule",
+      "description": "Per-app screen time limit and bedtime policy",
+      "type": "object",
+      "properties": {
+        "packageName": { "type": "string" },
+        "appName": { "type": "string" },
+        "category": { "type": "string" },
+        "dailyLimitMinutes": { "type": "integer" },
+        "usedTodayMinutes": { "type": "integer" },
+        "blockedDuringBedtime": { "type": "boolean" },
+        "allowed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "packageName", "appName", "category", "dailyLimitMinutes",
+        "usedTodayMinutes", "blockedDuringBedtime", "allowed",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "SafeZone": {
+      "title": "SafeZone",
+      "description": "Named foreground check-in safe zone",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "addressLabel": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "radiusMeters": { "type": "integer" },
+        "notifyOnCheckIn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name", "addressLabel", "latitude", "longitude",
+        "radiusMeters", "notifyOnCheckIn", "createdAt", "updatedAt"
+      ]
+    },
+    "TrustedContact": {
+      "title": "TrustedContact",
+      "description": "Approved family and emergency directory contact",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "relation": { "type": "string" },
+        "emergency": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "relation", "emergency", "createdAt", "updatedAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Transparent check-in, battery, usage, report, and vault activity log entry",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "detail": { "type": "string" },
+        "category": { "type": "string", "enum": ["SAFETY", "USAGE", "STATUS", "REPORT", "VAULT"] },
+        "severity": { "type": "string", "enum": ["INFO", "WARNING", "GOOD"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "detail", "category", "severity", "createdAt", "updatedAt"]
+    },
+    "VaultItem": {
+      "title": "VaultItem",
+      "description": "Metadata for voluntarily shared photo, video, audio, or document",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO", "AUDIO", "DOCUMENT"] },
+        "mimeType": { "type": "string" },
+        "sizeKb": { "type": "integer" },
+        "localUri": { "type": "string" },
+        "sharedBy": { "type": "string", "enum": ["PARENT", "CHILD"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "mediaType", "mimeType", "sizeKb", "localUri", "sharedBy", "createdAt", "updatedAt"]
+    },
+    "WebFilterSettings": {
+      "title": "WebFilterSettings",
+      "description": "Parent-controlled automatic adult content and category web filter policy",
+      "type": "object",
+      "properties": {
+        "adultFilterEnabled": { "type": "boolean" },
+        "safeSearchEnabled": { "type": "boolean" },
+        "blockedCategories": { "type": "array", "description": "Up to 10 blocked website category enum codes" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adultFilterEnabled", "safeSearchEnabled", "blockedCategories", "createdAt", "updatedAt"]
+    },
+    "WebFilterRule": {
+      "title": "WebFilterRule",
+      "description": "Specific blocked or allowed website domain rule",
+      "type": "object",
+      "properties": {
+        "domain": { "type": "string" },
+        "label": { "type": "string" },
+        "category": { "type": "string", "enum": ["ADULT", "SOCIAL", "GAMING", "GAMBLING", "VIDEO", "SHOPPING", "FORUMS", "CUSTOM"] },
+        "action": { "type": "string", "enum": ["BLOCK", "ALLOW"] },
+        "source": { "type": "string", "enum": ["PARENT", "AI_SUGGESTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["domain", "label", "category", "action", "source", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "FamilyProfile" },
+      "description": "Parent account profile and active monitored device status"
+    },
+    "/users/{userId}/app_rules/{ruleId}": {
+      "schema": { "$ref": "AppRule" },
+      "description": "Per-app screen time limits and bedtime rules"
+    },
+    "/users/{userId}/safe_zones/{zoneId}": {
+      "schema": { "$ref": "SafeZone" },
+      "description": "Named family safe zones for foreground check-ins"
+    },
+    "/users/{userId}/trusted_contacts/{contactId}": {
+      "schema": { "$ref": "TrustedContact" },
+      "description": "Family emergency and approved contact directory"
+    },
+    "/users/{userId}/activity_logs/{logId}": {
+      "schema": { "$ref": "ActivityLog" },
+      "description": "Transparent activity and safety check-in feed"
+    },
+    "/users/{userId}/vault_items/{itemId}": {
+      "schema": { "$ref": "VaultItem" },
+      "description": "Voluntarily shared family vault media and file metadata"
+    },
+    "/users/{userId}/web_filter_settings/{settingsId}": {
+      "schema": { "$ref": "WebFilterSettings" },
+      "description": "Automatic adult content and category blocking policy"
+    },
+    "/users/{userId}/web_rules/{ruleId}": {
+      "schema": { "$ref": "WebFilterRule" },
+      "description": "Specific blocked or allowed URL/domain rules"
+    }
+  }
+}
